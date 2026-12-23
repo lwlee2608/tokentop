@@ -10,6 +10,18 @@ A terminal dashboard for monitoring your API usage in real time. Supports [Claud
 
 ![tokentop](img/tokentop4.jpg)
 
+## Are you on pace?
+
+Each limit bar compares your usage with the time passed in its window, so you can see if your quota will last until the reset.
+
+![Under pace: 39% used, 57% of time passed. Over pace: 80% used, 71% of time passed.](img/pace.png)
+
+- **Light gray**: you use quota slower than time passes. You have room to use more.
+- **Warning color** (yellow, red, or dark red): you use quota faster than time passes. At this rate, you hit the limit before the reset.
+- **Neither**: you are on pace to use the full quota right at the reset.
+
+This works for Claude, Codex, and VelociRouter. To turn it off, set [`pace_tick`](docs/configuration.md) to `false`.
+
 ## Install
 
 ```sh
