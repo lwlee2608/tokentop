@@ -1,0 +1,30 @@
+name: Update Homebrew
+
+on:
+  workflow_call:
+    secrets:
+      TAP_APP_PRIVATE_KEY:
+        required: true
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ vars.TAP_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TAP_APP_PRIVATE_KEY }}
+          owner: lwlee2608
+          repositories: homebrew-tap
+          permission-actions: write
+
+      - name: Request cask update
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh workflow run update-tokentop.yml --repo lwlee2608/homebrew-tap --ref main

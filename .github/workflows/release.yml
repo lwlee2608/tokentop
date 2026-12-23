@@ -23,3 +23,11 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  homebrew:
+    needs: goreleaser
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions: {}
+    uses: ./.github/workflows/homebrew.yml
+    secrets:
+      TAP_APP_PRIVATE_KEY: ${{ secrets.TAP_APP_PRIVATE_KEY }}
